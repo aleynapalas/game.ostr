@@ -6,8 +6,24 @@ public class PlayerController : MonoBehaviour
     public float moveSpeed = 5f;
     public float jumpForce = 10f;
     public AudioClip coinSound;
+    public AudioClip hurtSound;
+    public AudioClip winSound;
     private Rigidbody2D rb;
     private bool isGrounded;
+    private bool isDead = false;
+
+    void Die()
+    {
+    if (isDead) return;
+    isDead = true;
+    AudioSource.PlayClipAtPoint(hurtSound, transform.position);
+    Invoke("RestartLevel", 0.6f);
+    }
+
+    void RestartLevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
 
     void Start()
     {
@@ -26,7 +42,7 @@ public class PlayerController : MonoBehaviour
 
         if (transform.position.y < -10f)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            Die();
         }
     }
 
@@ -57,12 +73,13 @@ void OnTriggerEnter2D(Collider2D other)
 
     if (other.CompareTag("Hazard"))
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        Die();
         
     }
 
     if (other.CompareTag("Finish"))
     {
+            AudioSource.PlayClipAtPoint(winSound, transform.position);
         FindObjectOfType<GameManager>().WinGame();
     }
 }
