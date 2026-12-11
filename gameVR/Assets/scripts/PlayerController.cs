@@ -80,7 +80,7 @@ void OnTriggerEnter2D(Collider2D other)
     if (other.CompareTag("Finish"))
     {
             AudioSource.PlayClipAtPoint(winSound, transform.position);
-        FindObjectOfType<GameManager>().WinGame();
+        FindObjectOfType<GameManager>().FinishLevel();
     }
 }
 

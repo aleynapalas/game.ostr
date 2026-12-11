@@ -18,11 +18,27 @@ public class GameManager : MonoBehaviour
     {
         winPanel.SetActive(true);
         Time.timeScale = 0f;
+        
+    }
+
+    public void FinishLevel()
+    {
+        int current = SceneManager.GetActiveScene().buildIndex;
+        int next = current + 1;
+
+        if (next < SceneManager.sceneCountInBuildSettings)
+        {
+         SceneManager.LoadScene(next);
+        }
+        else
+        {
+            WinGame();
+        }
     }
 
     public void RestartGame()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(0);
     }
 }
