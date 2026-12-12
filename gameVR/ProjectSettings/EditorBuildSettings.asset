@@ -10,8 +10,8 @@ EditorBuildSettings:
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
     path: Assets/Scenes/Level2.unity
-    guid: d5b85fbfee0d7df4aae1c4cbb07af983
+    guid: 442ee7b5f8084db43880f50bfa07ff9d
   - enabled: 1
     path: Assets/Scenes/Level3.unity
-    guid: 3936cd856919827499aa3a85b8cfa8b6
+    guid: 1e82cf3d0ca4adb4a8aff4ff2876fab1
   m_configObjects: {}

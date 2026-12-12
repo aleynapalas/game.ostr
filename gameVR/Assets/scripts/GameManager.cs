@@ -6,6 +6,10 @@ public class GameManager : MonoBehaviour
 {
     public Text scoreText;
     public GameObject winPanel;
+    public Text winTitleText;
+    public Text scoreResultText;
+    public GameObject nextButton;
+
     private int score = 0;
 
     public void AddScore(int amount)
@@ -14,26 +18,32 @@ public class GameManager : MonoBehaviour
         scoreText.text = "Score: " + score;
     }
 
-    public void WinGame()
-    {
-        winPanel.SetActive(true);
-        Time.timeScale = 0f;
-        
-    }
-
     public void FinishLevel()
     {
-        int current = SceneManager.GetActiveScene().buildIndex;
-        int next = current + 1;
+        int next = SceneManager.GetActiveScene().buildIndex + 1;
+        bool isLastLevel = next >= SceneManager.sceneCountInBuildSettings;
 
-        if (next < SceneManager.sceneCountInBuildSettings)
+        winPanel.SetActive(true);
+        scoreResultText.text = "Score: " + score;
+
+        if (isLastLevel)
         {
-         SceneManager.LoadScene(next);
+            winTitleText.text = "You Win!";
+            nextButton.SetActive(false);
         }
         else
         {
-            WinGame();
+            winTitleText.text = "Congratulations!";
+            nextButton.SetActive(true);
         }
+
+        Time.timeScale = 0f;
+    }
+
+    public void NextLevel()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
     public void RestartGame()
