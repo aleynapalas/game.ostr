@@ -5,40 +5,61 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public Text scoreText;
+    public Text levelText;
+    public Text levelIntroText;
     public GameObject winPanel;
     public Text winTitleText;
     public Text scoreResultText;
     public GameObject nextButton;
 
     private int score = 0;
+    private int totalCoins = 0;
+    private string levelName;
+
+    void Start()
+    {
+        levelName = "Level " + (SceneManager.GetActiveScene().buildIndex + 1);
+        totalCoins = GameObject.FindGameObjectsWithTag("Coin").Length;
+
+        levelText.text = levelName;
+        levelIntroText.text = levelName;
+        levelIntroText.gameObject.SetActive(true);
+        Invoke("HideIntro", 2f);
+
+        UpdateScoreUI();
+    }
+
+    void HideIntro()
+    {
+        levelIntroText.gameObject.SetActive(false);
+    }
+
+    void UpdateScoreUI()
+    {
+        scoreText.text = "Score: " + score + "/" + totalCoins;
+    }
 
     public void AddScore(int amount)
     {
         score += amount;
-        scoreText.text = "Score: " + score;
+        UpdateScoreUI();
     }
 
     public void FinishLevel()
-    {
-        int next = SceneManager.GetActiveScene().buildIndex + 1;
-        bool isLastLevel = next >= SceneManager.sceneCountInBuildSettings;
+{
+    int next = SceneManager.GetActiveScene().buildIndex + 1;
+    bool isLastLevel = next >= SceneManager.sceneCountInBuildSettings;
 
-        winPanel.SetActive(true);
-        scoreResultText.text = "Score: " + score;
+    levelIntroText.gameObject.SetActive(false);
+    winPanel.SetActive(true);
 
-        if (isLastLevel)
-        {
-            winTitleText.text = "You Win!";
-            nextButton.SetActive(false);
-        }
-        else
-        {
-            winTitleText.text = "Congratulations!";
-            nextButton.SetActive(true);
-        }
+    winTitleText.text = isLastLevel ? "Congratulations, You Win!" : "Congratulations!";
+    scoreResultText.text = levelName + " Complete\nScore: " + score + "/" + totalCoins;
+    nextButton.SetActive(!isLastLevel);
 
-        Time.timeScale = 0f;
-    }
+    Time.timeScale = 0f;
+}
+    
 
     public void NextLevel()
     {
