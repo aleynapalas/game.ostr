@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     public GameObject winPanel;
     public Text winTitleText;
     public Text scoreResultText;
+    public Text nextLevelText;
     public GameObject nextButton;
 
     private int score = 0;
@@ -44,21 +45,23 @@ public class GameManager : MonoBehaviour
         score += amount;
         UpdateScoreUI();
     }
-
     public void FinishLevel()
-{
-    int next = SceneManager.GetActiveScene().buildIndex + 1;
-    bool isLastLevel = next >= SceneManager.sceneCountInBuildSettings;
+    {
+        int next = SceneManager.GetActiveScene().buildIndex + 1;
+        bool isLastLevel = next >= SceneManager.sceneCountInBuildSettings;
 
-    levelIntroText.gameObject.SetActive(false);
-    winPanel.SetActive(true);
+        levelIntroText.gameObject.SetActive(false);
+        winPanel.SetActive(true);
 
-    winTitleText.text = isLastLevel ? "Congratulations, You Win!" : "Congratulations!";
-    scoreResultText.text = levelName + " Complete\nScore: " + score + "/" + totalCoins;
-    nextButton.SetActive(!isLastLevel);
+        winTitleText.text = isLastLevel ? "Congratulations, You Win!" : "Congratulations!";
+        scoreResultText.text = levelName + " Complete\nScore: " + score + "/" + totalCoins;
 
-    Time.timeScale = 0f;
-}
+        nextButton.SetActive(!isLastLevel);
+        nextLevelText.gameObject.SetActive(!isLastLevel);
+        nextLevelText.text = "Next: Level " + (next + 1);
+
+        Time.timeScale = 0f;
+    }
     
 
     public void NextLevel()
