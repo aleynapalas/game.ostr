@@ -23,6 +23,11 @@ Collect coins, avoid hazards and reach the flag to finish each level. The game h
 - C# scripts
 - Version control with Git and GitHub
 
+## Screenshots
+-Levels gameplay
+-Hazards
+-Level complete screen
+
 ## Credits
 - Art: [Kenney](https://kenney.nl) (CC0)
 - Sound effects: [Kenney](https://kenney.nl)
